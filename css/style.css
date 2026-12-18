@@ -1,0 +1,136 @@
+/* SMB Games — 夜の卓に並べたカード */
+@font-face{font-family:"Kaisei Decol";src:url(../fonts/KaiseiDecol-Bold-sub.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Cinzel Decorative";src:url(../fonts/CinzelDecorative-Bold.woff) format("woff");font-weight:700;font-display:swap}
+
+:root{
+  --night:#0a0e26; --night2:#10153a; --ink:#070a1c;
+  --gold:#e8c46e; --gold2:#96732f; --ivory:#f5ecd6; --mist:#b9b3a2;
+  --serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+  --deco:"Kaisei Decol","Yu Mincho",serif;
+  --latin:"Cinzel Decorative","Kaisei Decol",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ivory);font-family:var(--serif);line-height:1.95;font-size:16px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[lang=en] body{line-height:1.7;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold);text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{color:var(--ivory)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── 上の帯 ── */
+.bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:baseline;gap:28px;padding:22px 4vw}
+.mark{font-family:var(--latin);color:var(--gold);text-decoration:none;font-size:1.05rem;letter-spacing:.06em}
+.bar nav{display:flex;gap:22px;margin-left:auto;font-size:.88rem}
+.bar nav a,.lang{color:var(--mist);text-decoration:none}
+.bar nav a:hover,.lang:hover{color:var(--gold)}
+.lang{font-size:.85rem;border-bottom:1px solid var(--gold2)}
+
+/* ── 卓（ファーストビュー） ── */
+.table{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:110px 4vw 56px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(10,14,38,.15) 0%,rgba(10,14,38,0) 40%,rgba(10,14,38,.55) 82%,var(--night) 100%),
+             url(../img/table.webp) center 62%/cover no-repeat var(--night)}
+.t-head{text-align:center}
+.table h1{margin:0;font-family:var(--latin);font-weight:700;color:var(--gold);font-size:clamp(2.6rem,7.5vw,5.6rem);line-height:1;letter-spacing:.04em;
+  text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.t-sub{margin:.9em 0 0;font-family:var(--deco);font-size:clamp(1rem,2.2vw,1.25rem);color:var(--ivory);letter-spacing:.12em}
+html[lang=en] .t-sub{letter-spacing:.04em}
+
+.spread{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6vw,22px);margin:clamp(28px,6vh,64px) auto 0;
+  perspective:1200px;width:100%;max-width:900px}
+.tc{position:relative;flex:0 1 190px;aspect-ratio:2/3;display:block;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;
+  transform:rotate(var(--r));transform-origin:50% 120%;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+.tc:nth-child(1){transform:rotate(var(--r)) translateY(14px)}
+.tc:nth-child(4){transform:rotate(var(--r)) translateY(14px)}
+.tc>img,.tc-face{width:100%;height:100%;object-fit:cover;border-radius:6px;
+  box-shadow:0 0 0 1px var(--gold2),0 0 0 4px var(--ink),0 0 0 5px rgba(232,196,110,.45),0 18px 30px rgba(0,0,0,.55)}
+.tc:hover,.tc:focus-visible{transform:rotate(0) translateY(-16px);z-index:2}
+.tc-num{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-family:var(--latin);font-size:.85rem;color:var(--gold);letter-spacing:.1em}
+.tc-hint{position:absolute;left:0;right:0;top:-30px;text-align:center;font-size:.75rem;color:var(--mist);letter-spacing:.2em;opacity:.8}
+
+/* 伏せたカード（めくると星の盤） */
+.tc-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.tc-back.open .tc-inner{transform:rotateY(180deg)}
+.tc-face{position:absolute;inset:0;display:block;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--ink)}
+.tc-face img{width:100%;height:100%;object-fit:cover}
+.tc-f{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#151c4a,var(--ink) 70%)}
+.tc-f img{position:absolute;width:150%;height:auto;max-width:none;left:-25%;top:50%;translate:0 -50%;opacity:.85;animation:spin 90s linear infinite}
+.tc-name{position:relative;font-family:var(--latin);color:var(--ivory);font-size:clamp(.8rem,1.6vw,1.05rem);letter-spacing:.14em;line-height:1.5;text-align:center;
+  text-shadow:0 0 12px var(--night),0 0 4px var(--night)}
+.tc-back.open .tc-hint{opacity:0}
+@keyframes spin{to{rotate:360deg}}
+
+.t-note{margin:64px auto 0;text-align:center;color:var(--mist);font-size:.92rem;max-width:34em}
+
+/* ── 作品 ── */
+main{position:relative}
+.works{max-width:1120px;margin:0 auto;padding:40px 5vw 20px}
+.work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding:72px 0;
+  border-top:1px solid rgba(150,115,47,.35)}
+.work:first-child{border-top:0}
+.work.flip .w-pic{order:2}
+.w-pic img{width:100%;border-radius:3px;box-shadow:0 0 0 1px var(--gold2),0 24px 50px rgba(0,0,0,.45)}
+.is-card{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.is-card .w-pic{display:flex;justify-content:center}
+.is-card .pic-card{width:min(300px,100%);rotate:-3deg;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.w-num{margin:0 0 6px;font-family:var(--latin);color:var(--gold);font-size:1.5rem;line-height:1;display:flex;align-items:baseline;gap:16px}
+.w-num span{font-family:var(--serif);font-size:.8rem;color:var(--mist);letter-spacing:.15em}
+.work h3,.next h2,.notes h2,.contact h2{font-family:var(--deco);font-weight:700;color:var(--ivory);margin:0 0 18px;line-height:1.3}
+.work h3{font-size:clamp(1.7rem,3.2vw,2.3rem)}
+html[lang=en] .work h3{font-family:var(--latin);letter-spacing:.02em}
+.kana{display:block;font-family:var(--serif);font-weight:400;font-size:.85rem;color:var(--mist);margin-top:8px;letter-spacing:.08em}
+.w-text p{margin:0 0 1em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:22px 0 26px;padding:14px 0;font-size:.9rem;
+  border-top:1px solid rgba(150,115,47,.35);border-bottom:1px solid rgba(150,115,47,.35)}
+dt{color:var(--gold)}
+dd{margin:0;color:var(--mist)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.go{display:inline-block;padding:11px 24px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;
+  background:linear-gradient(180deg,rgba(232,196,110,.12),rgba(232,196,110,.02));transition:background .2s,color .2s}
+.go:hover{background:var(--gold);color:var(--night)}
+.sub{color:var(--ivory)}
+
+/* ── 次の一枚 ── */
+.next{position:relative;overflow:hidden;margin:40px 0 0;padding:120px 5vw;
+  background:linear-gradient(180deg,var(--night),rgba(10,14,38,.2) 25%,rgba(10,14,38,.2) 75%,var(--night)),url(../img/sky.webp) center/cover}
+.n-ring{position:absolute;width:min(680px,90vw);right:-8vw;top:50%;translate:0 -50%;opacity:.55;animation:spin 140s linear infinite;pointer-events:none}
+.n-text{position:relative;max-width:1120px;margin:0 auto}
+.n-text>*{max-width:30em}
+.next h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+.next p{margin:0 0 .8em}
+.n-follow{margin-top:1.6em!important}
+
+/* ── 制作ノート・連絡先 ── */
+.orn{margin:70px auto 10px;width:min(360px,70vw);opacity:.9}
+.notes,.contact{max-width:760px;margin:0 auto;padding:40px 5vw}
+.notes h2,.contact h2{font-size:1.4rem;text-align:center}
+.notes ol{list-style:none;margin:0;padding:0}
+.notes li{display:grid;grid-template-columns:7.5em 1fr;gap:18px;padding:14px 0;border-bottom:1px dotted rgba(150,115,47,.5)}
+.notes time{font-family:var(--latin);color:var(--gold);font-size:.85rem;padding-top:.25em}
+.contact p{margin:0 0 .8em;text-align:center}
+
+.foot{text-align:center;padding:60px 0 50px;color:var(--mist);font-size:.8rem;font-family:var(--latin);letter-spacing:.1em}
+
+@media (max-width:860px){
+  .bar nav{display:none}
+  .bar{justify-content:space-between}
+  .work,.is-card{grid-template-columns:1fr;padding:52px 0}
+  .work.flip .w-pic{order:0}
+  .is-card .pic-card{width:min(240px,70%)}
+  .spread{flex-wrap:wrap;max-width:300px;gap:44px 22px;margin-top:30px}
+  .tc{flex:0 1 118px}
+  .tc-hint{top:auto;bottom:-52px;font-size:.7rem}
+  .t-note{margin-top:78px;font-size:.85rem}
+  .tc:nth-child(n){transform:rotate(calc(var(--r) * .5))}
+  .tc:hover{transform:translateY(-8px)}
+  .n-ring{right:-30vw;opacity:.35}
+  .notes li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tc,.tc-inner{transition:none}
+  .tc-f img,.n-ring{animation:none}
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smbgames.net/sitemap.xml
+Sitemap: https://smbgames.net/cat-tarot/sitemap.xml
