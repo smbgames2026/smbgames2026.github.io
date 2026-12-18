@@ -55,13 +55,23 @@ html[lang=en] .t-sub{letter-spacing:.04em}
 .tc-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
 .tc-back.open .tc-inner{transform:rotateY(180deg)}
 .tc-face{position:absolute;inset:0;display:block;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--ink)}
-.tc-face img{width:100%;height:100%;object-fit:cover}
+.tc-b img{width:100%;height:100%;object-fit:cover}
 .tc-f{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#151c4a,var(--ink) 70%)}
-.tc-f img{position:absolute;width:150%;height:auto;max-width:none;left:-25%;top:50%;translate:0 -50%;opacity:.85;animation:spin 90s linear infinite}
-.tc-name{position:relative;font-family:var(--latin);color:var(--ivory);font-size:clamp(.8rem,1.6vw,1.05rem);letter-spacing:.14em;line-height:1.5;text-align:center;
-  text-shadow:0 0 12px var(--night),0 0 4px var(--night)}
 .tc-back.open .tc-hint{opacity:0}
 @keyframes spin{to{rotate:360deg}}
+@keyframes spinr{to{rotate:-360deg}}
+
+/* アストロラーベ（次回作のタイトル画面と同じ重ね方。板 728 を 100% として各部品を置く） */
+.astro{position:relative;display:block;aspect-ratio:1;container-type:inline-size}
+.astro img{position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none;height:auto}
+.a-plate{width:100%}
+.a-rete{width:96.15%;animation:spin 157s linear infinite}
+.a-limb{width:96.15%}
+.a-rule{width:89.3%;animation:spinr 84s linear infinite}
+.a-glyphs i{position:absolute;left:50%;top:50%;font-style:normal;font-family:"Segoe UI Symbol","Noto Sans Symbols","DejaVu Sans",serif;
+  color:var(--gold);font-size:3.4cqw;line-height:1;
+  transform:translate(-50%,-50%) rotate(calc(var(--k) * 30deg + 15deg)) translateY(-44.9cqw)}
+.astro-s{width:100%;flex:none}
 
 .t-note{margin:64px auto 0;text-align:center;color:var(--mist);font-size:.92rem;max-width:34em}
 
@@ -94,10 +104,10 @@ dd{margin:0;color:var(--mist)}
 .sub{color:var(--ivory)}
 
 /* ── 次の一枚 ── */
-.next{position:relative;overflow:hidden;margin:40px 0 0;padding:120px 5vw;
+.next{position:relative;overflow:hidden;margin:40px 0 0;padding:80px 5vw;min-height:680px;display:flex;align-items:center;
   background:linear-gradient(180deg,var(--night),rgba(10,14,38,.2) 25%,rgba(10,14,38,.2) 75%,var(--night)),url(../img/sky.webp) center/cover}
-.n-ring{position:absolute;width:min(680px,90vw);right:-8vw;top:50%;translate:0 -50%;opacity:.55;animation:spin 140s linear infinite;pointer-events:none}
-.n-text{position:relative;max-width:1120px;margin:0 auto}
+.n-astro{position:absolute;width:min(580px,52vw);right:6vw;top:50%;translate:0 -50%;pointer-events:none}
+.n-text{position:relative;max-width:1120px;margin:0 auto;width:100%}
 .n-text>*{max-width:30em}
 .next h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 .next p{margin:0 0 .8em}
@@ -126,11 +136,12 @@ dd{margin:0;color:var(--mist)}
   .t-note{margin-top:78px;font-size:.85rem}
   .tc:nth-child(n){transform:rotate(calc(var(--r) * .5))}
   .tc:hover{transform:translateY(-8px)}
-  .n-ring{right:-30vw;opacity:.35}
+  .next{min-height:0;flex-direction:column;align-items:stretch;padding:60px 5vw 70px}
+  .n-astro{position:relative;right:auto;top:auto;translate:none;width:min(340px,82vw);margin:0 auto 34px}
   .notes li{grid-template-columns:1fr;gap:2px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .tc,.tc-inner{transition:none}
-  .tc-f img,.n-ring{animation:none}
+  .a-rete,.a-rule{animation:none}
 }
