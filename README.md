@@ -1,6 +1,6 @@
 # SMB Games
 
-日本の個人ゲームスタジオ SMB Games のトップページ。
+日本のゲームスタジオ SMB Games のトップページ。
 
 https://smbgames.net/
 
