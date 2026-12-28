@@ -44,7 +44,7 @@ html[lang=en] .t-sub{letter-spacing:.04em}
 .tc{position:relative;flex:0 1 190px;aspect-ratio:2/3;display:block;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;
   transform:rotate(var(--r));transform-origin:50% 120%;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
 .tc:nth-child(1){transform:rotate(var(--r)) translateY(14px)}
-.tc:nth-child(4){transform:rotate(var(--r)) translateY(14px)}
+.tc:last-child{transform:rotate(var(--r)) translateY(14px)}
 .tc>img,.tc-face{width:100%;height:100%;object-fit:cover;border-radius:6px;
   box-shadow:0 0 0 1px var(--gold2),0 0 0 4px var(--ink),0 0 0 5px rgba(232,196,110,.45),0 18px 30px rgba(0,0,0,.55)}
 .tc:hover,.tc:focus-visible{transform:rotate(0) translateY(-16px);z-index:2}
